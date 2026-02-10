@@ -1,0 +1,241 @@
+mongo:
+  username: !ENV MONGO_USERNAME
+  password: !ENV MONGO_PASSWORD
+  cluster: !ENV MONGO_CLUSTER
+  db_name: !ENV MONGO_DB_NAME
+
+auth:
+  google_oauth_client_id: !ENV GOOGLE_OAUTH_CLIENT_ID
+  google_oauth_client_secret: !ENV GOOGLE_OAUTH_CLIENT_SECRET
+  server_oauth_client_id: [!ENV SERVER_OAUTH_CLIENT_ID, !ENV NEW_SERVER_OAUTH_CLIENT_ID]
+  server_oauth_client_secret: !ENV SERVER_OAUTH_CLIENT_SECRET
+  google_oauth_client_id_android: !ENV GOOGLE_OAUTH_CLIENT_ID_ANDROID
+  google_oauth_client_id_ios: !ENV GOOGLE_OAUTH_CLIENT_ID_IOS
+  apple_key_id: !ENV AUTH_APPLE_KEY_ID
+  apple_private_key: !ENV AUTH_APPLE_PRIVATE_KEY
+  apple_issuer_id: !ENV AUTH_APPLE_ISSUER_ID
+  apple_service_id: !ENV AUTH_APPLE_SERVICE_ID
+  apple_bundle_id: !ENV APPLE_BUNDLE_ID
+  openai_audience: !ENV OPENAI_AUDIENCE
+  aws_access_key_id: !ENV AWS_ACCESS_KEY_ID
+  aws_secret_access_key: !ENV AWS_SECRET_ACCESS_KEY
+  aws_region_name: !ENV AWS_REGION_NAME
+  secret: !ENV SECRET
+  server_audience: !ENV SERVER_AUDIENCE
+  access_lifetime_seconds: 31536000
+  refresh_lifetime_seconds: 43200000
+  base_domain: ".pdf-form-filler.ai"
+
+models:
+  gpt3_1106:
+    name: "GPT3 1106"
+    base_url: !ENV  AZURE_OPENAI_API_BASE
+    deployment_name: !ENV CHAT_1106
+    api_key: !ENV OPENAI_API_KEY_TURB0
+    api_version: !ENV AZURE_OPENAI_API_VERSION
+    max_tokens: 15000
+  gpt4o_mini:
+    name: "GPT4O_MINI"
+    deployment_name: "gpt-4o-mini"
+    api_key: !ENV OPENAI_KEY
+    max_tokens: 128000
+
+
+plans:
+  free:
+    name: "Free"
+    supported_roles: [ "anonymous", "basic", "premium", "pro", "enterprise" ]
+    max_number_of_files_uploaded: 20
+    max_number_of_auto_filled_form : 1
+    max_number_of_digital_forms_created: 2
+    max_file_size: 25
+    max_source_documents: 10
+
+  premium:
+    name: "Premium"
+    supported_roles: [ "premium", "pro", "enterprise" ]
+    max_number_of_files_uploaded: 100
+    max_number_of_auto_filled_form : 10
+    max_number_of_digital_forms_created: 20
+    max_file_size: 2000
+    max_source_documents: 10
+
+
+  pro:
+    name: "Pro"
+    supported_roles: [ "pro", "enterprise" ]
+    max_number_of_files_uploaded: 300
+    max_number_of_auto_filled_form : 30
+    max_number_of_digital_forms_created: 50
+    max_file_size: 5000
+    max_source_documents: 30
+
+  enterprise:
+    name: "Enterprise"
+    supported_roles: [ "enterprise" ]
+    max_number_of_files_uploaded: 100000
+    max_number_of_auto_filled_form : 10000
+    max_number_of_digital_forms_created: 5000
+    max_file_size: 100000
+    max_source_documents: 100
+
+  api_free:
+    name: "API Free"
+    supported_roles: [ "api_free", "api_premium", "api_enterprise" ]
+    max_number_of_files_uploaded: 100
+    max_number_of_auto_filled_form : 10
+    max_number_of_digital_forms_created: 20
+    max_file_size: 2000
+    max_source_documents: 10
+    max_api_keys: 0
+
+  api_premium:
+    name: "API Premium"
+    supported_roles: [ "api_premium", "api_enterprise" ]
+    max_number_of_files_uploaded: 100
+    max_number_of_auto_filled_form : 10
+    max_number_of_digital_forms_created: 20
+    max_file_size: 2000
+    max_source_documents: 10
+    max_api_keys: 5
+
+    api_premium_1:
+      max_number_of_files_uploaded: 15
+      max_number_of_auto_filled_form : 5
+      max_number_of_digital_forms_created: 25
+      max_file_size: 2000
+      max_source_documents: 10
+      max_api_keys: 8
+
+    api_premium_2:
+      max_number_of_files_uploaded: 100
+      max_number_of_auto_filled_form : 15
+      max_number_of_digital_forms_created: 25
+      max_file_size: 2000
+      max_source_documents: 10
+      max_api_keys: 10
+
+    api_premium_3:
+      max_number_of_files_uploaded: 100
+      max_number_of_auto_filled_form : 20
+      max_number_of_digital_forms_created: 25
+      max_file_size: 2000
+      max_source_documents: 10
+      max_api_keys: 12
+
+    api_premium_4:
+      max_number_of_files_uploaded: 100
+      max_number_of_auto_filled_form : 25
+      max_number_of_digital_forms_created: 25
+      max_file_size: 2000
+      max_source_documents: 10
+      max_api_keys: 15
+
+  api_enterprise:
+    name: "API Enterprise"
+    supported_roles: [ "api_enterprise" ]
+    max_number_of_files_uploaded: 10000
+    max_number_of_auto_filled_form : 10000
+    max_number_of_digital_forms_created: 20000
+    max_file_size: 2000
+    max_source_documents: 1000
+    max_api_keys: 20
+
+payment:
+  stripe:
+    api_key: !ENV STRIPE_API_KEY
+    frontend_return_url: "https://pdf-form-filler.ai/settings"
+    frontend_success_url: "https://pdf-form-filler.ai/settings?payment=success"
+    frontend_cancel_url: "https://pdf-form-filler.ai/settings?payment=cancel"
+    one_time_purchase:
+      credit: [ "price_1NxVGmFPrHOtsgj3GDMb72ob" ]
+    product:
+      premium:
+        product_id: "prod_OPw5qJyhY2UQ45"
+        daily: [ "price_1Nd6CtFPrHOtsgj30EX6kURg" ]
+        monthly: [ "price_1Nd6CtFPrHOtsgj3vl1dwE8j", "price_1NoCj1FPrHOtsgj398T2Fhp1" ]
+        yearly: [ "price_1Nd6CtFPrHOtsgj3B16JTLqp" ]
+      pro:
+        product_id: "prod_OQsb5fXEZrEI4m"
+        daily: [ "price_1Ne0qKFPrHOtsgj3XXoKieiQ" ]
+        monthly: [ "price_1Ne0qKFPrHOtsgj3vyKT864G", "price_1NkBZkFPrHOtsgj3Ubl9rpXp" ]
+        yearly: [ "price_1Ne0qKFPrHOtsgj3RQQL0kNS" ]
+      api_premium:
+        product_id: "prod_OPvyHJUS1Apcem"
+        daily: [ "price_1Nd66qFPrHOtsgj37kCGeWeY" ]
+        monthly: [ "price_1Nd66qFPrHOtsgj3XaHTixRy" ]
+        yearly: [ "price_1Nd66qFPrHOtsgj3UZfj5BTj" ]
+      api_premium_1:
+        product_id: "prod_OPvyHJUS1Apcem"
+        monthly: [ "price_1NoP5kFPrHOtsgj3X4iJGw40" ]
+      api_premium_2:
+        product_id: "prod_OPvyHJUS1Apcem"
+        monthly: [ "price_1NoP5sFPrHOtsgj38z1ziUmq" ]
+      api_premium_3:
+        product_id: "prod_OPvyHJUS1Apcem"
+        monthly: [ "price_1NoP5xFPrHOtsgj3oHsH2FS0" ]
+      api_premium_4:
+        product_id: "prod_OPvyHJUS1Apcem"
+        monthly: [ "price_1Np3ySFPrHOtsgj3Uyl0MfKs" ]
+
+  mobile:
+    api_key: !ENV REVENUE_CAT_KEY
+    base_url: "https://api.revenuecat.com/v1"
+    product:
+      premium:
+        weekly: [ "simplicityai_premium_weekly", "simplicityai_premium_weekly_ios" ]
+        monthly: [ "simplicityai_premium_monthly", "simplicityai_premium_monthly_ios" ]
+        yearly: [ "simplicityai_premium_yearly", "simplicityai_premium_yearly_ios" ]
+      pro:
+        weekly: [ "simplicityai_pro_weekly", "simplicityai_pro_weekly_ios" ]
+        monthly: [ "simplicityai_pro_monthly", "simplicityai_pro_monthly_ios" ]
+        yearly: [ "simplicityai_pro_yearly", "simplicityai_pro_yearly_ios" ]
+
+client:
+  auth_page_url: "https://pdf-form-filler.ai"
+  backend_url : "https://formfiller-staging.simplicity.ai"
+  sender_email_address: "no-reply@pdf-form-filler.ai"
+  frontend_url: "https://pdf-form-filler.ai"
+  form_inference_url: !ENV FORM_INFERENCE_URL
+
+
+form_workflow:
+  llm:
+    primary_model: "gemini/gemini-3-flash-preview"
+#    primary_model: "gemini/gemini-2.5-pro"
+#    primary_model: "gemini/gemini-3-pro-preview"
+    secondary_model: "gemini/gemini-3-pro-preview"
+    secondary_api_key: !ENV GEMINI_API_KEY
+    primary_api_key: !ENV GEMINI_API_KEY
+    max_llm_extraction_workers: 32
+  field_detection:
+    models: ["1280_epoch102.pt", "1600_epoch54.pt", "1280_epoch88.pt"]
+    model_weights: [1.0, 1.0, 1.0]
+    conf_threshold: 0.3
+    iou_threshold: 0.45
+    filter_iou_threshold: 0.1
+    overlap_threshold: 10.0
+    ensemble_iou_threshold: 0.3
+    length_priority_factor: 0.5
+    confidence_factor: 0.7
+    area_factor: 0.2
+    expand_overlapping: false
+    device: "cpu"
+    dpi: 300
+    max_page_workers: 5
+    remove_invalid_bbox: true
+    non_pymupdf_threshold: 30.0
+    use_dual_llm_validation: true
+    max_validation_workers: 2
+    should_zip_file : false
+  form_filler:
+    font_name: "Helv"
+    font_size: 10
+    font_color: [0, 0, 0.8]
+
+  form_autofill:
+    max_autofill_workers: 32
+    rag_api_key: !ENV AYP_RAG_API_KEY
+    rag_base_url: "http://127.0.0.1:5900/v1"
+    autofill_model: "gemini/gemini-2.5-flash"
+    autofill_api_key: !ENV GEMINI_API_KEY
