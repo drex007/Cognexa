@@ -277,9 +277,6 @@ AZURE_OPENAI_API_VERSION = os.environ.get('AZURE_OPENAI_API_VERSION')
 AZURE_DEPLOYMENT_GPT4 = os.environ.get('AZURE_DEPLOYMENT_GPT4')
 AZURE_DEPLOYMENT_GPT3 = "ayp_gpt_3_5"
 CHURN_API_KEY = os.environ.get("CHURN_API_KEY")
-STRIPE_WEBHOOK_SECRET = (
-    "whsec_zCYkRZXdutZGsQACGJ32IWQb43Mu9Pqk" if os.environ.get("STAGING") else os.environ.get("STRIPE_WEBHOOK_SECRET")
-)
 
 DIPPER_API_KEY = os.environ.get('DIPPER_API_KEY')
 DIPPER_URL = os.environ.get('DIPPER_URL')
@@ -307,4 +304,4 @@ QDRANT_HOST = os.environ.get("QDRANT_HOST")
 QDRANT_API_KEY = os.environ.get("QDRANT_API_KEY")
 LEMON_SQUEEZY_SECRET = os.environ.get("LEMON_WEBHOOK_SECRET")
 CURRENT_VECTOR_STORE = "AskingPDF"
-AGENT_LABEL="Askyourpdf"
+AGENT_LABEL="Cognexa"
