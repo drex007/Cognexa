@@ -1,0 +1,71 @@
+{
+  "$schema": "https://mintlify.com/schema.json",
+  "name": "Simplicity AI API",
+  "theme": "mint",
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "favicon": "/favicon.svg",
+  "colors": {
+    "primary": "#0D9373",
+    "light": "#07C983",
+    "dark": "#0D9373"
+  },
+  "openapi": "/openapi.json",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Users",
+            "pages": [
+              "users:current-user",
+              "users:patch-current-user",
+              "users:user",
+              "users:patch-user",
+              "users:delete-user"
+            ]
+          },
+          {
+            "group": "Documents",
+            "pages": [
+              "upload-pdf",
+              "list-user-documents"
+            ]
+          },
+          {
+            "group": "Chats",
+            "pages": [
+              "create-chat",
+              "get-chat",
+              "get-user-chats",
+              "start-conversation"
+            ]
+          },
+          {
+            "group": "Playground",
+            "pages": [
+              "create-playground",
+              "get-playground",
+              "update-playground"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "api": {
+    "baseUrl": "https://api.simplicityai.com",
+    "playground": {
+      "mode": "show"
+    }
+  },
+  "topbarLinks": [
+    {
+      "name": "Support",
+      "url": "mailto:support@yourcompany.com"
+    }
+  ]
+}
