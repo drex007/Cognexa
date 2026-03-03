@@ -25,9 +25,15 @@ from auth.routers import router as auth_router
 from playground.route import router as playground_router
 from chats.routes import router as chat_router
 
+app = FastAPI()
 
-
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.on_event("startup")
 async def on_startup():
@@ -35,8 +41,6 @@ async def on_startup():
         database=get_db(),
         document_models=[User],
     )
-    # setup_event_handlers()
-
 
 @app.on_event("shutdown")
 async def on_shutdown():
